@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Открытки HSE AI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+@font-face{font-family:H;src:url(HSESans-Regular.otf);font-weight:400;font-display:block}
+@font-face{font-family:H;src:url(HSESans-SemiBold.otf);font-weight:600;font-display:block}
+@font-face{font-family:H;src:url(HSESans-Bold.otf);font-weight:700;font-display:block}
+:root{color-scheme:light;--bg:#F4F6FE;--ink:#0F2D69;--acc:#4F66E8;--acc2:#7F95F0;--line:#C9D3F8;--mut:#5d6c9c}
+*{box-sizing:border-box;min-width:0;margin:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 H,system-ui,sans-serif;overflow-x:clip}
+#app{max-width:480px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:14px max(18px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px));background:radial-gradient(120% 50% at 100% 0,#E3E2FB,transparent 70%)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
+.hd .l{display:flex;align-items:center;gap:6px}
+.logo{height:30px;width:auto}
+.back{border:0;background:none;color:var(--acc);font:600 15px H;padding:10px 8px 10px 0;cursor:pointer}
+.step{font:600 14px H;color:var(--acc2);background:#fff;box-shadow:0 2px 10px #4F66E822;padding:6px 13px;border-radius:20px}
+h1{font:700 26px/1.1 H;text-transform:uppercase;margin-top:10px}
+.sub{color:var(--mut);margin-top:6px;font-size:15px}
+section{display:flex;flex-direction:column;flex:1}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px -18px 0;padding:0 18px 18px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.car button{flex:none;width:72%;scroll-snap-align:center;border:3px solid transparent;border-radius:22px;padding:0;background:none;cursor:pointer;transition:border-color .2s}
+.car button.on{border-color:var(--acc2)}
+.car canvas,.cv{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 10px 30px #4F66E833}
+.dots{display:flex;gap:6px;justify-content:center}.dots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .2s}.dots i.on{width:22px;background:var(--acc)}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:10px}
+.nav button{width:44px;height:44px;border-radius:22px;border:2px solid var(--line);background:#fff;color:var(--acc);font:700 18px H;cursor:pointer}
+.foot{position:sticky;bottom:0;margin:auto -18px 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));background:linear-gradient(#F4F6FE00,#F4F6FE 35%)}
+.main{width:100%;height:54px;border:0;border-radius:16px;background:linear-gradient(90deg,#7F95F0,#4F66E8);color:#fff;font:600 17px H;cursor:pointer}
+.main:disabled{opacity:.45}
+.sec{width:100%;height:54px;margin-top:10px;border-radius:16px;background:#fff;color:var(--acc);border:2px solid var(--line);font:600 17px H;cursor:pointer}
+.link{display:block;margin:12px auto 0;border:0;background:none;color:var(--acc);font:600 15px H;padding:8px;cursor:pointer}
+.top2{display:flex;gap:14px;align-items:center;margin-top:8px}
+.top2 .cv{width:96px;border-radius:12px;flex:none}
+.top2 h1{font-size:22px;margin:0}
+.list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.w{text-align:left;width:100%;background:#ffffffcc;border:2px solid #fff;border-radius:16px;padding:12px 14px 11px 46px;position:relative;box-shadow:0 3px 12px #4F66E815;font:600 15px/1.3 H;color:var(--ink);cursor:pointer}
+.w small{display:block;font:400 13px H;color:var(--acc2);margin-top:4px}
+.w:before{content:'';position:absolute;left:14px;top:13px;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);background:#fff}
+.w[aria-checked=true]{border-color:var(--acc2);background:#fff}
+.w[aria-checked=true]:before{border-color:var(--acc);background:radial-gradient(var(--acc) 42%,#fff 47%)}
+.w.own{border-style:dashed;border-color:var(--line);color:var(--acc)}
+textarea,input{width:100%;font:400 17px H;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;outline:none}
+textarea{min-height:96px;resize:none;margin-top:8px}
+textarea:focus,input:focus{border-color:var(--acc)}
+.cnt{text-align:right;font-size:13px;color:var(--acc2);margin-top:4px}
+.prev{display:flex;justify-content:center;margin-top:12px}.prev .cv{width:min(250px,64vw)}
+.fld{margin-top:14px}.fld label{font:600 13px H;color:var(--acc2);display:block;margin:0 0 5px 4px}
+.hint{font-size:13px;color:var(--acc2);text-align:center;margin-top:10px}
+.big{display:flex;justify-content:center;margin-top:12px}.big img{width:min(320px,80vw);border-radius:18px;box-shadow:0 12px 34px #4F66E840}
+.sheet{position:fixed;inset:0;background:#0F2D6966;display:flex;align-items:flex-end;justify-content:center;z-index:5}
+.sheet div{background:#fff;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom,0px));max-width:480px;width:100%;text-align:center}
+.sheet img{width:min(300px,75vw);border-radius:14px;margin:6px auto 14px;display:block;-webkit-touch-callout:default}
+.sheet p{color:var(--mut);font-size:15px;margin-bottom:14px}
+.proto{font-size:12px;color:var(--acc2);text-align:center;margin-top:10px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+@media (min-width:900px){
+ body{background:radial-gradient(70% 60% at 85% 0,#E3E2FB,transparent 70%),var(--bg)}
+ #app{max-width:1100px;padding:28px 48px 0;background:none}
+ h1{font-size:34px}
+ .car{margin:24px 0 0;padding:0 0 18px}
+ .car button{width:calc((100% - 36px)/4)}
+ #s2,#s3,#s4{display:grid;grid-template-columns:400px minmax(0,1fr);column-gap:56px;align-items:start;align-content:start}
+ #s2>*,#s3>*,#s4>*{grid-column:2}
+ #s2>.top2{display:contents}
+ .top2 .cv{grid-column:1;grid-row:1/span 7;width:400px;border-radius:18px}
+ .top2>div{grid-column:2}
+ .top2 h1{font-size:34px}
+ #s3>.prev,#s4>.big{grid-column:1;grid-row:1/span 8;margin-top:0;justify-content:flex-start}
+ .prev .cv,.big img{width:400px}
+ #s3>h1,#s4>h1{margin-top:0}
+ #s4>.hint{text-align:left}
+ .foot{position:static;margin:24px 0 32px;padding:0;background:none}
+ .main,.sec{max-width:420px}
+ .link{margin-left:0}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div class="hd"><div class="l"><button class="back" id="back" hidden>← Назад</button><span id="lg"><img class="logo" src="logo.svg" alt="HSE AI"></span></div><span class="step" id="step">1/3</span></div>
+
+ <section id="s1">
+  <h1>Новогодние открытки</h1>
+  <p class="sub">Выберите дизайн открытки</p>
+  <div class="car" id="car"></div>
+  <div class="dots" id="dots"></div>
+  <div class="nav"><button id="prv" aria-label="Предыдущая">←</button><button id="nxt" aria-label="Следующая">→</button></div>
+  <div class="foot"><button class="main" id="go1">Выбрать эту открытку</button></div>
+ </section>
+
+ <section id="s2" hidden>
+  <div class="top2"><canvas class="cv" id="pv2"></canvas><div><h1>Выберите пожелание</h1><p class="sub" style="font-size:13px">Пожелания для открыток придумали учёные Института ИИиЦН</p></div></div>
+  <div class="list" id="list" role="radiogroup" aria-label="Пожелания"></div>
+  <textarea id="own" maxlength="150" placeholder="Ваше пожелание — до 150 символов" hidden></textarea>
+  <div class="cnt" id="cnt" hidden>0/150</div>
+    <div class="foot"><button class="main" id="go2">Дальше</button></div>
+ </section>
+
+ <section id="s3" hidden>
+  <h1 style="font-size:22px">Подпишите открытку</h1>
+  <div class="prev"><canvas class="cv" id="pv3"></canvas></div>
+  <div class="fld"><label for="to">Кому</label><input id="to" maxlength="28" placeholder="Например, Маше" autocomplete="off"></div>
+  <div class="fld"><label for="from">От кого</label><input id="from" maxlength="28" placeholder="Например, от Полины" autocomplete="off"></div>
+  <p class="hint">Можно оставить пустым</p>
+  <div class="foot"><button class="main" id="go3">Готово</button></div>
+ </section>
+
+ <section id="s4" hidden>
+  <h1 style="font-size:22px">Открытка готова!</h1>
+  <div class="big"><img id="fin" alt="Готовая открытка"></div>
+  <p class="hint">Сохраните её и перешлите кому хотите</p>
+  <div class="foot"><button class="main" id="save">Сохранить картинку</button><button class="sec" id="send">Отправить в чат</button><button class="link" id="again">Сделать ещё одну</button></div>
+ </section>
+</div>
+<div class="sheet" id="sheet" hidden><div><img id="simg" alt="Открытка для сохранения"><p id="stxt"></p><button class="main" id="sok">Понятно</button></div></div>
+
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const tg=window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.initData!==undefined&&window.Telegram.WebApp.platform!=='unknown'?window.Telegram.WebApp:null;
+const S={d:0,w:0,own:'',to:'',from:''};
+const W=1080,H=1350,L=LAYOUT;
+const IMG=DESIGNS.map(d=>{const i=new Image();i.src=d.img;return i});
+const ready=Promise.all(IMG.map(i=>i.decode().catch(()=>{})));
+const SH=new Set('в во и с со к ко о об обо а на по из от не ни за до у я но для при без под над про через как что или ли же бы уже её его их это мы вы'.split(' '));
+function glue(t){const w=t.trim().split(/ +/);let o='';w.forEach((s,k)=>{o+=s;if(k<w.length-1)o+=SH.has(s.toLowerCase().replace(/[«»,.!?—]/g,''))?'\u00a0':' '});return o}
+function wrap(x,t,mw){const ws=glue(t).split(' ');const R=[];let l='';for(const s of ws){const n=l?l+' '+s:s;if(x.measureText(n).width>mw&&l){R.push(l);l=s}else l=n}if(l)R.push(l);return R}
+function wishText(){return S.w===-1?S.own.trim():WISHES[S.w].text}
+function draw(c,opt,di){
+ di=di===undefined?S.d:di;c.width=W;c.height=H;const x=c.getContext('2d'),d=DESIGNS[di];
+ x.fillStyle='#DCE4FB';x.fillRect(0,0,W,H);if(IMG[di].complete&&IMG[di].naturalWidth)x.drawImage(IMG[di],0,0,W,H);
+ if(opt.wish){const t=wishText(),z=L.wish;if(t){x.fillStyle=d.wish;x.textAlign='center';let fs=z.maxSize,R;
+  do{x.font='600 '+fs+'px H';R=wrap(x,t,z.width);fs-=4}while(R.length*fs*1.2>z.height&&fs>z.minSize);fs+=4;
+  const lh=fs*1.2,y0=z.top+(z.height-R.length*lh)/2+fs;R.forEach((l,k)=>x.fillText(l,z.x,y0+k*lh))}}
+ if(opt.sign){const z=L.sign;x.textAlign='left';x.fillStyle=d.sign;x.font='600 '+z.size+'px H';let y=z.y;
+  if(S.to.trim()){x.fillText('Кому: '+S.to.trim(),z.x,y);y+=z.gap}
+  if(S.from.trim())x.fillText('От кого: '+S.from.trim(),z.x,y)}
+}
+function buildCar(){
+ $('car').innerHTML=DESIGNS.map((_,i)=>`<button aria-label="Дизайн ${i+1}" data-i="${i}"><canvas></canvas></button>`).join('');
+ $('dots').innerHTML=DESIGNS.map(()=>'<i></i>').join('');
+ [...$('car').children].forEach((b,i)=>{draw(b.querySelector('canvas'),{},i);b.onclick=()=>goTo(i)});setD(0);
+}
+function setD(i){S.d=Math.max(0,Math.min(DESIGNS.length-1,i));[...$('car').children].forEach((b,k)=>b.classList.toggle('on',k===S.d));[...$('dots').children].forEach((e,k)=>e.classList.toggle('on',k===S.d))}
+let st;$('car').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const c=$('car'),m=c.scrollLeft+c.clientWidth/2;let best=0,bd=1e9;[...c.children].forEach((b,k)=>{const dd=Math.abs(b.offsetLeft+b.offsetWidth/2-m);if(dd<bd){bd=dd;best=k}});setD(best)},80)});
+const goTo=i=>{setD(i);$('car').children[S.d].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})};
+$('prv').onclick=()=>goTo(S.d-1);$('nxt').onclick=()=>goTo(S.d+1);
+document.addEventListener('keydown',e=>{if(!$('s1').hidden){if(e.key==='ArrowLeft')goTo(S.d-1);if(e.key==='ArrowRight')goTo(S.d+1)}});
+function buildList(){
+ const items=WISHES.map((w,i)=>`<button class="w" role="radio" data-i="${i}" aria-checked="${S.w===i}"></button>`);
+ if(ALLOW_OWN_WISH)items.push(`<button class="w own" role="radio" data-i="-1" aria-checked="${S.w===-1}">✎ Написать своё пожелание</button>`);
+ $('list').innerHTML=items.join('');
+ [...$('list').children].forEach(b=>{const i=+b.dataset.i;if(i>=0){b.textContent=WISHES[i].text;const sm=document.createElement('small');sm.textContent=WISHES[i].author;b.append(sm)}
+  b.onclick=()=>{S.w=i;[...$('list').children].forEach(e=>e.setAttribute('aria-checked',e===b));const own=i===-1;$('own').hidden=!own;$('cnt').hidden=!own;if(own)$('own').focus();upd2()}});
+}
+function upd2(){draw($('pv2'),{wish:1});$('go2').disabled=S.w===-1&&!S.own.trim()}
+$('own').oninput=e=>{S.own=e.target.value;$('cnt').textContent=S.own.length+'/150';upd2()};
+const upd3=()=>draw($('pv3'),{wish:1,sign:1});
+$('to').oninput=e=>{S.to=e.target.value;upd3()};$('from').oninput=e=>{S.from=e.target.value;upd3()};
+let cur=1,BLOB=null;
+function show(n){cur=n;for(let k=1;k<=4;k++)$('s'+k).hidden=k!==n;$('step').textContent=n<4?n+'/3':'Готово ✓';
+ if(tg){$('back').hidden=true;(n===2||n===3)?tg.BackButton.show():tg.BackButton.hide()}else $('back').hidden=n===1||n===4;
+ scrollTo(0,0);if(n===2)upd2();if(n===3)upd3();
+ if(n===4){const c=document.createElement('canvas');draw(c,{wish:1,sign:1});$('fin').src=c.toDataURL('image/png');BLOB=null;c.toBlob(b=>{BLOB=b},'image/png')}}
+const goBack=()=>{if(cur>1&&cur<4)show(cur-1)};
+$('back').onclick=goBack;
+$('go1').onclick=()=>show(2);$('go2').onclick=()=>show(3);$('go3').onclick=()=>show(4);
+$('again').onclick=()=>{S.to='';S.from='';$('to').value='';$('from').value='';show(1)};
+function sheet(txt){$('simg').src=$('fin').src;$('stxt').textContent=txt;$('sheet').hidden=false}
+const FN='Otkrytka_HSE_AI.png';
+const touch=window.matchMedia&&matchMedia('(pointer: coarse)').matches;
+async function shareFile(){if(!BLOB||!navigator.canShare)return false;const f=new File([BLOB],FN,{type:'image/png'});if(!navigator.canShare({files:[f]}))return false;
+ try{await navigator.share({files:[f]});return true}catch(e){return e&&e.name==='AbortError'}}
+function download(){if(!BLOB)return false;try{const u=URL.createObjectURL(BLOB);const a=document.createElement('a');a.href=u;a.download=FN;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}catch(e){return false}}
+$('save').onclick=async()=>{
+ if(touch){if(await shareFile())return}
+ else if(download())return;
+ sheet(touch?'Нажмите на открытку и удерживайте — появится «Сохранить изображение».':'Нажмите на открытку правой кнопкой мыши и выберите «Сохранить изображение как».')};
+$('send').onclick=async()=>{if(await shareFile())return;sheet('Сохраните открытку и перешлите её в любой чат.')};
+$('sok').onclick=()=>$('sheet').hidden=true;$('sheet').onclick=e=>{if(e.target.id==='sheet')$('sheet').hidden=true};
+if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#F4F6FE');tg.setBackgroundColor('#F4F6FE');tg.BackButton.onClick(goBack)}catch(e){}}
+Promise.all([document.fonts.load('600 40px H'),document.fonts.load('700 40px H'),ready]).catch(()=>{}).then(()=>{buildCar();buildList()});
+}
+</script>
+</body>
+</html>
