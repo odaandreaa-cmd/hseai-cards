@@ -2,17 +2,17 @@
 //  НАСТРОЙКИ ОТКРЫТОК — меняйте только этот файл и папку cards
 // ============================================================
 
-// Дизайны открыток. Картинки лежат в папке cards, размер 1080×1350.
+// Дизайны открыток. Картинки лежат рядом с этим файлом (01.jpg … 07.jpg), размер 1080×1350.
 // wish  — цвет текста пожелания (верхняя часть открытки)
 // sign  — цвет подписи «Кому / От кого» (левый нижний угол)
 const DESIGNS = [
-  { img: "cards/01.jpg", wish: "#FFFFFF", sign: "#0F2D69" },
-  { img: "cards/02.jpg", wish: "#FFFFFF", sign: "#8A1022" },
-  { img: "cards/03.jpg", wish: "#FFFFFF", sign: "#0B2463" },
-  { img: "cards/04.jpg", wish: "#FFFFFF", sign: "#3D2A8A" },
-  { img: "cards/05.jpg", wish: "#0F2D69", sign: "#0F2D69" },
-  { img: "cards/06.jpg", wish: "#FFFFFF", sign: "#0E3D7A" },
-  { img: "cards/07.jpg", wish: "#8A1022", sign: "#8A1022" },
+  { img: "01.jpg", wish: "#FFFFFF", sign: "#0F2D69" },
+  { img: "02.jpg", wish: "#FFFFFF", sign: "#8A1022" },
+  { img: "03.jpg", wish: "#FFFFFF", sign: "#0B2463" },
+  { img: "04.jpg", wish: "#FFFFFF", sign: "#3D2A8A" },
+  { img: "05.jpg", wish: "#0F2D69", sign: "#0F2D69" },
+  { img: "06.jpg", wish: "#FFFFFF", sign: "#0E3D7A" },
+  { img: "07.jpg", wish: "#8A1022", sign: "#8A1022" },
 ];
 
 // Пожелания (до 150 символов) и подпись автора под ним в списке.
